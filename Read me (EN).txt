@@ -1,0 +1,135 @@
+﻿CadPreview — DXF and IGS file preview in Windows Explorer
+=========================================================
+
+What it is
+----------
+A Windows Explorer extension. Once installed, .dxf, .igs and .iges files
+show their picture:
+  - on the icons ("Large icons", "Extra large icons" and similar views);
+  - in the preview pane on the right (toggled with Alt+P).
+
+DXF — the part outline with its holes, overall size at the bottom.
+IGS — a shaded 3D model in isometric view, overall size in mm at the bottom.
+
+
+Requirements
+------------
+  - Windows 10 or 11 (64-bit).
+  - .NET Framework 4.x — already part of Windows, nothing to install.
+  - Administrator rights are NOT needed: the extension is installed
+    for the current Windows user only.
+
+
+Installation
+------------
+1. If you received the program as an archive (.zip, .rar), extract it first.
+   Do not start the installation from inside the archive window.
+
+2. Put the CadPreview folder in a permanent place on the disk. The extension
+   runs directly from bin\CadPreview.dll in this folder, so the folder must
+   not be moved or renamed afterwards (see "If the folder was moved").
+
+3. Double-click  Run Install.cmd  in the CadPreview folder (the file whose
+   name starts with "Run"; do not use install.ps1 - a double-click only
+   opens it in Notepad).
+   A black window opens. The script prints its messages in Ukrainian;
+   when the line starting with «Готово.» ("Done.") appears, press any key.
+
+4. Open a folder with DXF or IGS files in Explorer and press Alt+P to turn
+   on the preview pane. Select a file — its picture appears on the right.
+   If the folder was already open, press F5.
+
+
+Windows warnings during installation
+------------------------------------
+The program has no digital signature (that requires a paid certificate), so
+if the folder was downloaded from the internet or received by e-mail,
+Windows may ask once for permission to start "Run Install.cmd":
+
+  - "Open File - Security Warning" window: click "Run" ("Open");
+  - blue "Windows protected your PC" window (SmartScreen):
+    click "More info", then "Run anyway".
+
+Nothing else needs to be confirmed: Run Install.cmd itself removes the
+"file from the internet" mark from the other program files and starts the
+installation bypassing the PowerShell script execution restriction (for this
+single run only; no Windows settings are changed).
+
+To avoid the warning altogether: before extracting, right-click the archive
+→ "Properties" → tick "Unblock" at the bottom → "OK", and only then extract.
+
+
+Installing on another computer
+------------------------------
+Copy the whole CadPreview folder to that computer and follow steps 2–4.
+There is no need to rebuild the program — the ready file is already in
+the bin folder. If the computer has several Windows users, each of them
+starts "Run Install.cmd" under their own account.
+
+
+Uninstalling
+------------
+Double-click  Run Uninstall.cmd  in the CadPreview folder.
+
+This puts everything back as it was before installation. The CadPreview
+folder itself can be deleted after Explorer is restarted (or the computer
+is rebooted), because until then CadPreview.dll may still be in use.
+
+
+If the folder was moved or renamed
+----------------------------------
+The pictures disappear, because Windows looks for CadPreview.dll at the
+old path. Just start "Run Install.cmd" again from the new location.
+
+
+If the pictures do not appear
+-----------------------------
+1. Press F5 in the Explorer window, or close the folder and open it again.
+2. Check that the preview pane is on (Alt+P), not the details pane
+   (Alt+Shift+P).
+3. Explorer → View → Options → "View" tab: the item
+   "Always show icons, never thumbnails" must be OFF.
+4. Restart Explorer: Ctrl+Shift+Esc → find "Windows Explorer" →
+   right-click → "Restart".
+5. Start "Run Install.cmd" again.
+
+
+Running without the .cmd files (from PowerShell)
+------------------------------------------------
+The same can be done by hand. Open PowerShell (Win+R → powershell → Enter)
+and run, putting in your own path to the folder:
+
+   powershell -ExecutionPolicy Bypass -File "<path to the CadPreview folder>\install.ps1"
+   powershell -ExecutionPolicy Bypass -File "<path to the CadPreview folder>\uninstall.ps1"
+
+
+Updating the program (if the source code in the src folder was changed)
+-----------------------------------------------------------------------
+1. Start "Run Uninstall.cmd".
+2. Restart Explorer (see item 4 above) to release CadPreview.dll.
+3. Start "Run Build.cmd" — it rebuilds bin\CadPreview.dll.
+4. Start "Run Install.cmd".
+
+
+Limitations
+-----------
+  - The picture is static: the model cannot be rotated in the preview pane.
+  - In DXF only geometry is drawn (lines, arcs, circles, splines, polylines,
+    ellipses); text and dimensions are not shown. Binary DXF is not supported.
+  - In IGS some complex surfaces may stay unshaded — then only their
+    edges are visible.
+  - The overall size on a DXF picture is given in the file's own units,
+    without a unit label.
+
+
+Folder contents
+---------------
+  Run Install.cmd    turn the extension on (double-click)
+  Run Uninstall.cmd  turn the extension off (double-click)
+  Run Build.cmd      build the program from source (double-click)
+  install.ps1, uninstall.ps1, build.ps1
+                     the actual scripts started by the .cmd files
+  bin\               ready files: CadPreview.dll (the extension),
+                     CadPreviewTest.exe (command-line check:
+                     CadPreviewTest.exe <file> <picture.png> [size])
+  src\               source code (C#)
